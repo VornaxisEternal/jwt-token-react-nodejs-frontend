@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans antialiased min-h-screen;
+    background: transparent;
+    color: rgb(248 250 252);
+  }
+  input,
+  textarea,
+  button {
+    font: inherit;
+  }
+  button {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-800
+           placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500
+           transition-all duration-300 ease-in-out;
+  }
+  input.input-field[type="date"] {
+    @apply pr-10 min-w-[11rem];
+  }
+  .label {
+    @apply block text-sm font-medium text-slate-600 mb-2;
+  }
+  .error-msg {
+    @apply text-sm text-rose-500 mt-2;
+  }
+  .modal-form form {
+    @apply space-y-5;
+  }
+  .modal-form .input-field {
+    @apply border-slate-200 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500;
+  }
+  .modal-form .label {
+    @apply text-sm font-medium text-slate-600;
+  }
+  .modal-form .error-msg {
+    @apply text-sm text-rose-500 mt-1;
+  }
+  /* Dark/glass form for Dashboard */
+  .form-glass .input-field {
+    @apply bg-white/10 border-white/20 text-white placeholder-gray-400
+           focus:ring-indigo-400 focus:border-transparent;
+  }
+  .form-glass .label,
+  .form-glass label {
+    @apply text-gray-300;
+  }
+  .form-glass .error-msg {
+    @apply text-rose-400;
+  }
+  .form-glass input[type="checkbox"] {
+    @apply border-gray-500 bg-white/10 text-indigo-500 focus:ring-indigo-400;
+  }
+  /* Modal glass (EditTaskModal, SetDateModal, etc.) */
+  .modal-glass .modal-form .input-field {
+    @apply bg-white/10 border-white/20 text-white placeholder-gray-400
+           focus:ring-indigo-400 focus:border-transparent;
+  }
+  .modal-glass .modal-form .label,
+  .modal-glass .modal-form label {
+    @apply text-gray-300;
+  }
+  .modal-glass .modal-form .error-msg {
+    @apply text-rose-400;
+  }
+  .modal-glass .modal-form input[type="checkbox"] {
+    @apply border-gray-500 bg-white/10 text-indigo-500 focus:ring-indigo-400;
+  }
+}
